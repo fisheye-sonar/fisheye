@@ -6,10 +6,10 @@
 # You can provide either:
 # - a folder containing one or more ARIS/DIDSON files, or
 # - a single ARIS/DIDSON file
-# INPUT_DIR=${1:-"/home/mahobley/Data/CFC22/aris_files/nushagak/RB_Nusagak_Sonar_Files_2018_RB_2018-07-02_211000.aris"}
-INPUT_DIR=${1:-"/home/mahobley/Data/CFC22/aris_files/"}
-# INPUT_DIR=${1:-"/home/mahobley/Data/CFC22/aris_files/kenai-train/2018-06-02-JD153_LeftFar_Stratum2_Set1_LO_2018-06-02_101003.aris"}
-# INPUT_DIR=${1:-"/home/mahobley/Data/CFC22/aris_files/kenai-train/2018-05-26-JD146_LeftFar_Stratum1_Set1_LO_2018-05-26_080004.aris"}
+# INPUT_DIR=${1:-"/mnt/data/CFC22/aris_files/nushagak/RB_Nusagak_Sonar_Files_2018_RB_2018-07-02_211000.aris"}
+INPUT_DIR=${1:-"/mnt/data/CFC22/aris_files/"}
+# INPUT_DIR=${1:-"/mnt/data/CFC22/aris_files/kenai-train/2018-06-02-JD153_LeftFar_Stratum2_Set1_LO_2018-06-02_101003.aris"}
+# INPUT_DIR=${1:-"/mnt/data/CFC22/aris_files/kenai-train/2018-05-26-JD146_LeftFar_Stratum1_Set1_LO_2018-05-26_080004.aris"}
 
 # What to export. Options include: summary_csv, detailed_csv, txt, mot, none. Use "none" to skip exporting.
 # EXPORT_OPTIONS=${3:-"summary_csv,detailed_csv,txt"}

@@ -220,7 +220,7 @@ def mot_to_txt(
 
 
 if __name__ == "__main__":
-    # /home/mahobley/Data/CFC22/restructured_dataset/annotations/elwha/Elwha_2018_OM_ARIS_2018_07_10_2018-07-10_040000_6750_7201/ MISSING AN ANNOTATED FISH
+    # /mnt/data/CFC22/restructured_dataset/annotations/elwha/Elwha_2018_OM_ARIS_2018_07_10_2018-07-10_040000_6750_7201/ MISSING AN ANNOTATED FISH
     # Elwha_2018_OM_ARIS_2018_07_27_2018-07-27_030000_897_1348_r_m we are detecting an extra fish here
     mot_annotations_dir = "PATHTODATASET/annotations/elwha/Elwha_2018_OM_ARIS_2018_07_10_2018-07-10_040000_6750_7201/"
     info_dir = (

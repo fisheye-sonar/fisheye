@@ -8,7 +8,7 @@ from analysis.analyse_prediction_errors import analyse_location, read_jsons_for_
 from analysis.plot_errors import plot_metrics_across_locations
 from tqdm import tqdm
 
-dataset_dir = "/home/mahobley/Data/CFC22/restructured_dataset"
+dataset_dir = "/mnt/data/CFC22/restructured_dataset"
 model_output_dir = "/home/mahobley/Code/fisheye/results"
 
 generation_dir = "/home/mahobley/Code/fisheye/analysis/generated_results"
