@@ -1,13 +1,29 @@
 import json
+import ssl
 import urllib.error
 import urllib.request
 from pathlib import Path
 
+import certifi
 import structlog
 
 logger = structlog.get_logger()
 
 _GITHUB_REPO = "fisheye-sonar/fisheye"
+
+
+def _ssl_context() -> ssl.SSLContext:
+    """System trust store plus certifi's root CAs.
+
+    On Windows, Python only sees root CAs already in the Windows store, and
+    Windows installs roots lazily so a fresh machine may lack the one GitHub
+    uses (CERTIFICATE_VERIFY_FAILED). Adding certifi covers that while still
+    trusting system-installed roots.
+    """
+    ctx = ssl.create_default_context()
+    ctx.load_verify_locations(certifi.where())
+
+    return ctx
 
 
 def _find_release_url(filename: str) -> str:
@@ -16,7 +32,7 @@ def _find_release_url(filename: str) -> str:
     req = urllib.request.Request(
         api_url, headers={"Accept": "application/vnd.github+json"}
     )
-    with urllib.request.urlopen(req) as resp:
+    with urllib.request.urlopen(req, context=_ssl_context()) as resp:
         releases = json.loads(resp.read())
 
     for release in releases:
@@ -44,7 +60,9 @@ def ensure_weights(local_path: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
 
     try:
-        with urllib.request.urlopen(url) as response, open(tmp_path, "wb") as f:
+        with urllib.request.urlopen(url, context=_ssl_context()) as response, open(
+            tmp_path, "wb"
+        ) as f:
             while chunk := response.read(1 << 16):
                 f.write(chunk)
 

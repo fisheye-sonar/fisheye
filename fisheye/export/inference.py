@@ -5,7 +5,7 @@ from abc import ABC, abstractmethod
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, Union, List, Optional
+from typing import Dict, Union, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -333,7 +333,7 @@ def _echotastic_total_time_header(metadata) -> str:
 _ARIS_FILENAME_DATETIME_RE = re.compile(r"_(\d{4})-(\d{2})-(\d{2})_(\d{6})$")
 
 
-def _echotastic_header_datetime(stem: str) -> tuple[str, str]:
+def _echotastic_header_datetime(stem: str) -> Tuple[str, str]:
     """Parse a trailing ARIS timestamp for Echotastic Date and Start Time headers."""
     match = _ARIS_FILENAME_DATETIME_RE.search(stem)
     if not match:
